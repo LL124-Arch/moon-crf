@@ -16,7 +16,7 @@
 - [x] 模型序列化
 - [x] 精确率 / 召回率 / F1 评测
 - [x] 命令行工具
-- [ ] 发布到 mooncakes.io
+- [x] 发布到 mooncakes.io
 
 ## 安装
 
@@ -25,6 +25,8 @@
 ```bash
 moon add LL124-Arch/mooncrf
 ```
+
+mooncakes 页面：https://mooncakes.io/docs/LL124-Arch/mooncrf
 
 ## 读取 CoNLL 数据
 
