@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "LL124-Arch/mooncrf"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn evaluate(Array[String], Array[String]) -> Evaluation raise EvaluationError
 
@@ -8,7 +12,7 @@ pub fn minimize(Array[Double], (Array[Double]) -> (Double, Array[Double]), optio
 
 // Errors
 pub suberror BundleError {
-  Version(Int)
+  Version(Int32)
   InvalidField(String)
   InvalidJson(String)
   Template(String)
@@ -16,33 +20,33 @@ pub suberror BundleError {
 }
 
 pub suberror DatasetError {
-  MissingLabel(Int)
-  TooManyColumns(Int, Int)
-  LengthMismatch(Int, Int)
+  MissingLabel(Int32)
+  TooManyColumns(Int32, Int32)
+  LengthMismatch(Int32, Int32)
 }
 
 pub suberror EvaluationError {
-  LengthMismatch(Int, Int)
+  LengthMismatch(Int32, Int32)
 }
 
 pub suberror ModelError {
   NoLabels
-  FeatureOutOfRange(Int, Int)
-  LabelOutOfRange(Int, Int)
-  LengthMismatch(Int, Int)
-  ParameterCount(Int, Int)
+  FeatureOutOfRange(Int32, Int32)
+  LabelOutOfRange(Int32, Int32)
+  LengthMismatch(Int32, Int32)
+  ParameterCount(Int32, Int32)
 }
 
 pub suberror OptimizeError {
-  DimensionMismatch(Int, Int)
+  DimensionMismatch(Int32, Int32)
 }
 
 pub suberror TemplateError {
-  EmptyTemplate(Int)
-  UnclosedField(Int, Int)
-  UnexpectedToken(Int, Int)
-  InvalidNumber(Int, Int)
-  UnsupportedColumn(Int, Int)
+  EmptyTemplate(Int32)
+  UnclosedField(Int32, Int32)
+  UnexpectedToken(Int32, Int32)
+  InvalidNumber(Int32, Int32)
+  UnsupportedColumn(Int32, Int32)
 }
 
 pub suberror TrainError {
@@ -53,31 +57,31 @@ pub suberror TrainError {
 pub struct CrfModel {
   // private fields
 }
-pub fn CrfModel::from_parameters(Array[Double], Int, Int) -> Self raise ModelError
-pub fn CrfModel::log_partition(Self, Array[Array[Int]]) -> Double raise ModelError
-pub fn CrfModel::log_probability(Self, Array[Array[Int]], Array[Int]) -> Double raise ModelError
-pub fn CrfModel::marginals(Self, Array[Array[Int]]) -> Array[Array[Double]] raise ModelError
-pub fn CrfModel::new(Int, Int) -> Self raise ModelError
-pub fn CrfModel::num_features(Self) -> Int
-pub fn CrfModel::num_labels(Self) -> Int
-pub fn CrfModel::score(Self, Array[Array[Int]], Array[Int]) -> Double raise ModelError
-pub fn CrfModel::set_transition(Self, Int, Int, Double) -> Unit raise ModelError
-pub fn CrfModel::set_weight(Self, Int, Int, Double) -> Unit raise ModelError
-pub fn CrfModel::state_score(Self, Array[Int], Int) -> Double raise ModelError
+pub fn CrfModel::from_parameters(Array[Double], Int32, Int32) -> Self raise ModelError
+pub fn CrfModel::log_partition(Self, Array[Array[Int32]]) -> Double raise ModelError
+pub fn CrfModel::log_probability(Self, Array[Array[Int32]], Array[Int32]) -> Double raise ModelError
+pub fn CrfModel::marginals(Self, Array[Array[Int32]]) -> Array[Array[Double]] raise ModelError
+pub fn CrfModel::new(Int32, Int32) -> Self raise ModelError
+pub fn CrfModel::num_features(Self) -> Int32
+pub fn CrfModel::num_labels(Self) -> Int32
+pub fn CrfModel::score(Self, Array[Array[Int32]], Array[Int32]) -> Double raise ModelError
+pub fn CrfModel::set_transition(Self, Int32, Int32, Double) -> Unit raise ModelError
+pub fn CrfModel::set_weight(Self, Int32, Int32, Double) -> Unit raise ModelError
+pub fn CrfModel::state_score(Self, Array[Int32], Int32) -> Double raise ModelError
 pub fn CrfModel::to_parameters(Self) -> Array[Double]
-pub fn CrfModel::transition(Self, Int, Int) -> Double raise ModelError
-pub fn CrfModel::viterbi(Self, Array[Array[Int]]) -> ViterbiResult raise ModelError
-pub fn CrfModel::weight(Self, Int, Int) -> Double raise ModelError
+pub fn CrfModel::transition(Self, Int32, Int32) -> Double raise ModelError
+pub fn CrfModel::viterbi(Self, Array[Array[Int32]]) -> ViterbiResult raise ModelError
+pub fn CrfModel::weight(Self, Int32, Int32) -> Double raise ModelError
 
 pub struct CrfTrainer {
   // private fields
 }
-pub fn CrfTrainer::encode_tokens(Self, Array[String]) -> Array[Array[Int]]
-pub fn CrfTrainer::feature_name(Self, Int) -> String?
+pub fn CrfTrainer::encode_tokens(Self, Array[String]) -> Array[Array[Int32]]
+pub fn CrfTrainer::feature_name(Self, Int32) -> String?
 pub fn CrfTrainer::from_dataset(Dataset, TemplateSet) -> Self raise TrainError
-pub fn CrfTrainer::label_name(Self, Int) -> String?
-pub fn CrfTrainer::num_features(Self) -> Int
-pub fn CrfTrainer::num_labels(Self) -> Int
+pub fn CrfTrainer::label_name(Self, Int32) -> String?
+pub fn CrfTrainer::num_features(Self) -> Int32
+pub fn CrfTrainer::num_labels(Self) -> Int32
 pub fn CrfTrainer::objective_and_gradient(Self, Array[Double], l2? : Double) -> (Double, Array[Double]) raise ModelError
 pub fn CrfTrainer::predict(Self, CrfModel, Array[String]) -> Array[String] raise ModelError
 pub fn CrfTrainer::to_bundle(Self, CrfModel) -> ModelBundle
@@ -87,7 +91,7 @@ pub struct Dataset {
   // private fields
 }
 pub fn Dataset::from_conll(String) -> Self raise DatasetError
-pub fn Dataset::len(Self) -> Int
+pub fn Dataset::len(Self) -> Int32
 pub fn Dataset::sequences(Self) -> ArrayView[Sequence]
 
 pub struct Evaluation {
@@ -97,37 +101,37 @@ pub fn Evaluation::accuracy(Self) -> Double
 pub fn Evaluation::f1(Self) -> Double
 pub fn Evaluation::precision(Self) -> Double
 pub fn Evaluation::recall(Self) -> Double
-pub fn Evaluation::support(Self) -> Int
+pub fn Evaluation::support(Self) -> Int32
 
 pub struct LbfgsOptions {
   // private fields
 }
 pub fn LbfgsOptions::default() -> Self
-pub fn LbfgsOptions::new(max_iterations? : Int, memory? : Int, tolerance? : Double, line_search_steps? : Int) -> Self
+pub fn LbfgsOptions::new(max_iterations? : Int32, memory? : Int32, tolerance? : Double, line_search_steps? : Int32) -> Self
 
 pub struct LbfgsResult {
   // private fields
 }
 pub fn LbfgsResult::converged(Self) -> Bool
 pub fn LbfgsResult::gradient_norm(Self) -> Double
-pub fn LbfgsResult::iterations(Self) -> Int
+pub fn LbfgsResult::iterations(Self) -> Int32
 pub fn LbfgsResult::value(Self) -> Double
 pub fn LbfgsResult::weights(Self) -> ArrayView[Double]
 
 pub struct ModelBundle {
   // private fields
 }
-pub fn ModelBundle::from_json(Json) -> Self raise BundleError
+pub fn ModelBundle::from_json(@json.Json) -> Self raise BundleError
 pub fn ModelBundle::from_json_string(String) -> Self raise BundleError
 pub fn ModelBundle::predict(Self, Array[String]) -> Array[String] raise ModelError
-pub fn ModelBundle::to_json(Self) -> Json
+pub fn ModelBundle::to_json(Self) -> @json.Json
 pub fn ModelBundle::to_json_string(Self) -> String
 
 pub struct Sequence {
   // private fields
 }
 pub fn Sequence::labels(Self) -> ArrayView[String]
-pub fn Sequence::len(Self) -> Int
+pub fn Sequence::len(Self) -> Int32
 pub fn Sequence::new(Array[String], Array[String]) -> Self raise DatasetError
 pub fn Sequence::tokens(Self) -> ArrayView[String]
 
@@ -137,10 +141,10 @@ pub struct StringIndex {
   // private fields
 }
 pub fn StringIndex::from_array(Array[String]) -> Self
-pub fn StringIndex::get(Self, String) -> Int?
-pub fn StringIndex::intern(Self, String) -> Int
-pub fn StringIndex::len(Self) -> Int
-pub fn StringIndex::name(Self, Int) -> String?
+pub fn StringIndex::get(Self, String) -> Int32?
+pub fn StringIndex::intern(Self, String) -> Int32
+pub fn StringIndex::len(Self) -> Int32
+pub fn StringIndex::name(Self, Int32) -> String?
 pub fn StringIndex::new() -> Self
 pub fn StringIndex::to_array(Self) -> Array[String]
 
@@ -148,9 +152,9 @@ pub struct TemplateSet {
   // private fields
 }
 pub fn TemplateSet::extract(Self, Array[String]) -> Array[Array[String]]
-pub fn TemplateSet::extract_ids(Self, Array[String], StringIndex) -> Array[Array[Int]]
-pub fn TemplateSet::extract_known_ids(Self, Array[String], StringIndex) -> Array[Array[Int]]
-pub fn TemplateSet::len(Self) -> Int
+pub fn TemplateSet::extract_ids(Self, Array[String], StringIndex) -> Array[Array[Int32]]
+pub fn TemplateSet::extract_known_ids(Self, Array[String], StringIndex) -> Array[Array[Int32]]
+pub fn TemplateSet::len(Self) -> Int32
 pub fn TemplateSet::parse(Array[String]) -> Self raise TemplateError
 pub fn TemplateSet::to_array(Self) -> Array[String]
 
@@ -158,14 +162,14 @@ pub struct TrainingResult {
   // private fields
 }
 pub fn TrainingResult::converged(Self) -> Bool
-pub fn TrainingResult::iterations(Self) -> Int
+pub fn TrainingResult::iterations(Self) -> Int32
 pub fn TrainingResult::model(Self) -> CrfModel
 pub fn TrainingResult::objective(Self) -> Double
 
 pub struct ViterbiResult {
   // private fields
 }
-pub fn ViterbiResult::labels(Self) -> ArrayView[Int]
+pub fn ViterbiResult::labels(Self) -> ArrayView[Int32]
 pub fn ViterbiResult::score(Self) -> Double
 
 // Type aliases
