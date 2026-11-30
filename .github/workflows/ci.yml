@@ -20,6 +20,9 @@ jobs:
       - name: Update registry
         run: moon update
 
+      - name: Moon version
+        run: moon version --all
+
       - name: Check formatting
         run: moon fmt --check
 

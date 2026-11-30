@@ -20,6 +20,8 @@
 
 ## 安装
 
+要求 MoonBit 工具链 `moonc >= 1.0.0-rc1`。
+
 ```bash
 moon add LL124-Arch/mooncrf
 ```
@@ -149,6 +151,15 @@ moon run cmd/main -- eval examples/sample.model.json examples/sample.conll
 ```
 
 `examples/sample.conll` 是一个很小的 NER 风格示例数据，可直接用来跑通全流程。
+
+## 开发与测试
+
+```bash
+moon check --deny-warn
+moon test --deny-warn
+```
+
+当前 65 个测试，CI 覆盖格式检查、check、build、test 和 CLI 冒烟测试。
 
 ## 参考与许可证
 
